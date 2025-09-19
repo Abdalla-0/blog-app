@@ -21,16 +21,22 @@ const Home = () => {
           <h1 className="home-title">Welcome to Blog</h1>
         </div>
       </div>
-      <div className="home-latest-post">Latest Posts</div>
-      <div className="home-container">
-        <PostList posts={posts} />
-        <Sidebar />
-      </div>
-      <div className="home-see-posts-link">
-        <Link to="/posts" className="home-link">
-          See All Posts
-        </Link>
-      </div>
+      {posts.length > 0 ? (
+        <>
+          <div className="home-latest-post">Latest Posts</div>
+          <div className="home-container">
+            <PostList posts={posts} />
+            <Sidebar />
+          </div>
+          <div className="home-see-posts-link">
+            <Link to="/posts" className="home-link">
+              See All Posts
+            </Link>
+          </div>
+        </>
+      ) : (
+        <p>No Posts Found</p>
+      )}
     </section>
   );
 };
